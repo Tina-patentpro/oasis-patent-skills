@@ -1,41 +1,34 @@
-# 安装与配置指南
+# 安装专利 Skill
 
-## 0. 一句话前提
+如果只是想写一份交底补充，请先[用原稿和留言练习](inventor-handoff.md)。准备安装时，先从 M10 的 `patent-technical-confirmation` 目录开始。
 
-Skill 是**给 Agent 读的说明与资源包**，不是可执行程序。它需要一个能发现并加载 Skill 目录的
-Host（Agent 运行时）。没有 Host，包就是一堆 Markdown 和 JSON，不会自己执行。
+[固定预发布](https://github.com/Tina-patentpro/oasis-patent-skills/releases/tag/2026.11.07-rc1) · [文件目录](https://github.com/Tina-patentpro/oasis-patent-skills/blob/ff5caabbdc3c29a2c703bacb193450d495ee6c4a/catalog.json) · [常见问题](FAQ.md) · [返回首页](../README.md)
 
-本仓库**不提供**：安装脚本、`pip install` / `npm install` 命令、CLI 入口、模型凭据、
-配置文件模板、镜像或托管服务。
+## 准备工作
 
-## 1. 已验证与未验证的 Host
+一个 Skill 是一整套供 AI 工具读取的说明与资料。先确认工具能加载整个 Skill 目录，再下载固定版本。此处称这种工具为 Host。阅读文档不需要模型，实际运行请先检查材料权限、模型费用和数据去向。
 
-| Host | 状态 |
-|---|---|
-| Codex Desktop `26.1103.32239` + 内置 CLI `0.167.0-alpha.3.2` | 上游准备记录在**临时项目目录**中识别到 15/15 个包；**未全局安装** |
-| 其他 Host（WorkBuddy、Claude、各类 IDE 插件等） | **未验证**，本仓库不声明兼容 |
+## 1. 哪些工具有识别记录？
 
-> 上游记录的表述是"已验证的发现范围仅 Codex Desktop …／内置 CLI …；其余 Host 未验；
-> 本次临时项目识别 15/15，未全局安装"。这只是**发现／加载层面**的观察，不是业务行为验收，
-> 也不意味着任何官方插件机制存在。请不要按"官方支持"来理解，也不要引用任何虚构的安装命令。
+上游记录中，Codex Desktop `26.1103.32239` 和内置 CLI `0.167.0-alpha.3.2` 曾在临时项目识别全部 15 个包。该记录只覆盖当时的目录识别。全局安装、其他工具的兼容性和业务效果仍需验证。
 
-Skill 的目录与 frontmatter 格式参考公开的
-[Agent Skills specification](https://agentskills.io/specification)。若你的 Host 不读
-`SKILL.md` 的 frontmatter，需要自行适配，并保留包内相对引用。
+目录与 `SKILL.md` 的头部字段参考 [Agent Skills 规范](https://agentskills.io/specification)。本仓库不附带宿主软件、模型凭据、命令行安装程序、镜像或托管服务。
 
 ## 2. 下载
 
+可用[发布页的 ZIP](https://github.com/Tina-patentpro/oasis-patent-skills/releases/tag/2026.11.07-rc1)，也可以用 Git 取同一标签。下面的命令适用于终端中的 Bash 或 zsh。
+
 ```bash
-git clone https://github.com/Tina-patentpro/oasis-patent-skills.git
+git clone --branch 2026.11.07-rc1 --single-branch https://github.com/Tina-patentpro/oasis-patent-skills.git
 cd oasis-patent-skills
 ```
 
-也可从 Release 页面下载压缩包。离线使用时请保留 `skills/<name>/` 整个目录，不要只取 `SKILL.md`——
+离线使用时请保留 `skills/<name>/` 整个目录，不要只取 `SKILL.md`——
 `references/` 里的合同与规则是运行时必需依赖。
 
 ## 3. 校验下载完整性
 
-每个包都有 `manifest.json`，逐文件记录字节数与 SHA-256。下载后建议先自检：
+解压后，请在含有 `catalog.json` 和 `skills/` 的根目录做校验。每个包的 `manifest.json` 逐文件记录字节数与 SHA-256。
 
 ```bash
 python3 - <<'PY'
@@ -67,14 +60,16 @@ PY
 说明文件被改动过——**不要**通过修改 `manifest.json` 里的 expected hash 来"修好"，
 那只会掩盖不一致。
 
-## 4. 安装到 Host
+核对结果应包含 15 行 `OK`，其中 M10 为 `0.3.0-rc.4`。若输出缺少项目，或出现 `FAIL`，先对照固定版本目录找出差异。即使文件一致，也要单独验证工具能否加载它们。
+
+## 4. 只安装需要的一个包
 
 1. 确认你的 Host 从哪里发现 Skill 目录（各 Host 不同，请查该 Host 自己的文档）。
 2. 复制**你需要的单个包目录**过去，保持目录名与 `SKILL.md` 的 `name` 一致：
 
    ```bash
    # 路径仅为示意，不是任何 Host 的官方命令
-   cp -R skills/patent-claims-draft /path/to/your/host/skills/
+   cp -R skills/patent-technical-confirmation /path/to/your/host/skills/
    ```
 
 3. 按 Host 的入口触发（通常是自然语言任务描述，Skill 由 `description` 决定是否命中）。
@@ -82,6 +77,8 @@ PY
 
 **不要**把整个 `oasis-patent-skills` 仓库目录直接当作一个 Skill 塞进去：仓库根不是 Skill 目录，
 根下没有 `SKILL.md`。
+
+确认能识别后，用[练习的两份材料](inventor-handoff.md#先自己试一次)分开填写输入，参考[固定版 M10 用法](https://github.com/Tina-patentpro/oasis-patent-skills/blob/ff5caabbdc3c29a2c703bacb193450d495ee6c4a/skills/patent-technical-confirmation/examples/usage.md)。核对结果是否保留样机版本待查、耐热测试未做这两个限制。
 
 ## 5. 配置
 
@@ -107,4 +104,4 @@ PY
 
 ## 7. 卸载
 
-删除你复制过去的那个包目录即可。本仓库不写全局配置、不装依赖、不常驻进程。
+先备份本地改动，再按工具说明移除自己复制的包目录。本仓库不写全局配置、不装依赖、不常驻进程。

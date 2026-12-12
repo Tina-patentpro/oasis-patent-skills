@@ -1,35 +1,33 @@
-name: 需求与改进建议
-description: "提出新的使用场景、文档改进或规则建议。请把需求与场景分开写。"
+name: 文档与使用建议
+description: "告诉我们哪一步看不懂、希望怎样改进，也可以提出新需求。"
 title: "[建议] "
 body:
   - type: markdown
     attributes:
       value: |
-        提交前请确认：**不要在公开 Issue 提交**案件全文、客户交底、未公开发明、
-        凭据／Token／Cookie、本机绝对路径、内部服务器地址、评价专用答案与评分材料、个人信息、
-        可直接利用的安全细节。报错原文、日志、截图与证据路径同样须脱敏。
+        **这是公开页面。** 请只使用虚构示例。不要提交未公开发明、客户交底、真实案件、
+        个人信息、凭据、内部地址、私有路径或受限评测资料。日志和截图也要检查。
 
-        安全漏洞**不要**在公开 Issue 贴可利用细节；先看 `docs/FAQ.md` 的 Q13（私密举报渠道尚未核准，
-        不要在公开 Issue 提交可利用细节）。
+        涉及安全问题，请按[安全政策](https://github.com/Tina-patentpro/oasis-patent-skills/blob/main/SECURITY.md)私密报告，切勿在此披露细节。
 
   - type: input
     id: need
     attributes:
-      label: "需求（一句话）"
-      description: "你希望新增或改变什么。写结果，不写实现方案也可以。"
-      placeholder: "例：希望在 M05 输出里单列「材料缺口清单」"
+      label: "你希望改进哪一步？"
+      description: "只需写下阅读时遇到的困难或想增加的内容。"
+      placeholder: "例：交接单里，原稿和样机的版本应该分别填在哪里？"
     validations:
       required: true
 
   - type: textarea
     id: scenario
     attributes:
-      label: "使用场景与角色"
-      description: "谁在什么环节遇到什么问题。**不要**贴真实案件或客户材料，用脱敏后的最小描述。"
+      label: "你当时在做什么？"
+      description: "请写页面标题或版本、想完成的事和第一个卡点。请勿粘贴填写过的表单。"
       placeholder: |
-        角色：专利代理师／企业 IP／Dify 开发者 …
-        环节：交底整理／检索比对／撰写 …
-        现状：…
+        页面或版本：
+        我想做的事：
+        第一次卡在：
     validations:
       required: true
 
@@ -37,16 +35,16 @@ body:
     id: workaround
     attributes:
       label: "当前替代做法与不足"
-      description: "你现在怎么绕过这个问题，绕不过去的地方在哪。"
+      description: "你现在怎样处理？还有什么困难？"
     validations:
       required: false
 
   - type: input
     id: related-asset
     attributes:
-      label: "涉及资产 ID（可选）"
-      description: "若与具体 资产 ID 相关，写上；跨资产或全局建议可留空。"
-      placeholder: "M05"
+      label: "相关编号（可选）"
+      description: "知道对应编号时再填，纯文档建议可留空。"
+      placeholder: "M10"
     validations:
       required: false
 
@@ -61,9 +59,9 @@ body:
   - type: checkboxes
     id: boundary
     attributes:
-      label: "边界确认"
+      label: "提交前确认"
       options:
-        - label: 本建议不含真实案件、客户交底、凭据或内部地址
+        - label: 本建议不含未公开发明、真实案件、客户交底、凭据或内部地址
           required: true
-        - label: 我理解本仓库是实验性候选／本地设计源，不承诺效果指标或服务等级
+        - label: 我了解本仓库提供的是独立候选包，不承诺效果指标或服务等级
           required: true

@@ -1,64 +1,67 @@
-# 常见问题
+# 专利 Skills常见问题
 
-这里回答两类主仓的试读问题：[oasis-patent-skills](https://github.com/Tina-patentpro/oasis-patent-skills) 提供按撰写环节组织的独立 Agent Skills，[oasis-dify-workflows](https://github.com/Tina-patentpro/oasis-dify-workflows) 提供专利业务 Dify 工作流的本地设计源。两者都是**实验性候选与设计源**，不是已验收的成品服务。
+**[先试写一份交底](inventor-handoff.md)** · [安装一个包](installation.md) · [反馈困难](https://github.com/Tina-patentpro/oasis-patent-skills/issues/new?template=feature_request.yml) · [返回首页](../README.md)
 
-- 专利代理师／专利工程师：从 M05 交底整理入手，看输入输出合同与材料缺口如何处理。
-- 企业 IP／研发负责人、专利所管理者：先看「不面向」、费用与数据边界，再决定是否交流部署与流程约束。
-- Agent／Dify 开发者：按固定版本读文件结构、输入输出合同与依赖，在自有环境验证并反馈。
+### Q1　没有安装软件，可以先做什么？
 
-**想试读／反馈**：取固定版本 `2026.11.07-rc1`，按下面 Q2 的最短路线开始，问题发到对应仓 [Issues](https://github.com/Tina-patentpro/oasis-patent-skills/issues)／[Issues](https://github.com/Tina-patentpro/oasis-dify-workflows/issues)。
-**想交流部署／咨询**：请通过[官网联系页](https://oasisintwrite.com/contact/)说明非敏感的组织类型、业务环节与部署约束；承接安排以双方实际确认为准。
+用[铝壳样机练习](inventor-handoff.md)写一份交底补充。只需要原稿和一条新反馈，无需安装。也可以直接[下载空白 Word 表](https://github.com/Tina-patentpro/oasis-patent-skills/raw/refs/heads/main/docs/inventor-handoff.docx)。
 
-**Q1｜我该先看哪个仓库、先试哪一个成果？**
-A：想按环节试用独立 Skill，看 `oasis-patent-skills`；想研读 Dify 编排思路，看 `oasis-dify-workflows`。Skills 仓建议从 `M05 patent-technical-disclosure`（`0.3.0-rc.4`）开始，先读包内 `SKILL.md`、独立合同与 `examples/usage.md` 的调用请求示例；工作流仓建议先只读看 `Flow-1-1`（V1.0.2）的固定 YML 与同目录 `NOTES.md`。两份材料都从固定版本 `2026.11.07-rc1` 开始；这不是质量排名，也不代表有已落仓的场景讲解页。
+### Q2　怎样取得与示例一致的版本？
 
-**Q2｜怎么下载、怎么配置？有没有一条命令装好？**
-A：从各仓 `2026.11.07-rc1` Release 下载，或用 `git clone` 后 checkout 同一 tag／固定 commit——不要默认 `main` 与 rc1 相同。用 `catalog.json` 核对逐项版本与 SHA-256。Skills 是给 Agent／LLM 运行时读的说明与资源包，不是可执行程序，没有 `pip install` 或 CLI 入口；把需要的单个包目录复制到你的 Host 支持的技能目录即可。工作流 YML 建议先只读审阅，要验证导入须在你能完全控制的独立 Dify 实例里做。
+从[固定预发布](https://github.com/Tina-patentpro/oasis-patent-skills/releases/tag/2026.11.07-rc1)取 `2026.11.07-rc1`，按[固定目录](https://github.com/Tina-patentpro/oasis-patent-skills/blob/ff5caabbdc3c29a2c703bacb193450d495ee6c4a/catalog.json)核对文件。主分支会继续更新，新增练习和常见问题见当前文档。[安装与配置](installation.md) · [输入输出示例](usage-and-io.md)
 
-**Q3｜支持哪些 Host？WorkBuddy／Claude／各类 IDE 插件能用吗？**
-A：本公开集合对其他 Host 的兼容性未验证。上游准备记录曾在 Codex Desktop `26.1103.32239`／内置 CLI `0.167.0-alpha.3.2` 的临时项目中识别 15/15 个包，未全局安装；这不证明业务验收。69/69 机械测试与 15 包完整静态校验属上游记录／发布检查记录，不是本轮重新执行。其他 Host 需要你自行适配与验证。兼容表若将来列出，须保留包版本与 manifest、Host 与版本、检查日期、发现／资源读取／执行／保存／工具各层、输入与结果证据及限制；缺字段写「未核」，不写成「官方支持」。
+### Q3　哪些工具能加载专利 Skill？
 
-**Q4｜支持哪个 Dify 版本？能直接导入吗？**
-A：未验证任何具体 Dify 版本的导入结果。12 份 YML 的 DSL schema 跨 `0.1.2`–`0.6.0`；12/12 只通过 YAML 语法解析（发布检查记录）。若要试，按 `docs/import-guide.md` 在隔离实例里做，缺模型／插件／环境变量／知识库引用时如实列缺件，不要删除必需节点换「看起来能导入」。
+需要能识别 `SKILL.md` 和整个技能目录的工具。上游曾用 Codex Desktop `26.1103.32239` 和内置 CLI `0.167.0-alpha.3.2` 在临时项目识别 15 个包。其他工具、全局安装和完整业务效果仍需分别核对。见 [Skills 安装说明](https://github.com/Tina-patentpro/oasis-patent-skills/blob/main/docs/installation.md)。
 
-**Q5｜这 12 份 YML 就是已发布的那 12 个应用吗？**
-A：不是。仓库公开的是本地维护的历史设计源，`catalog.json` 的 `asset_kind` 明示为本地设计源 YML、非实例发布导出；文件不含 App ID／发布版本 ID。历史上另有已在实例发布的应用记录，不等于本仓库文件，也不保证当前线上仍是同版。准确的实例发布导出是另一条尚未交付的技术线。
+### Q4　可以把 YML 导入正在使用的 Dify 吗？
 
-**Q6｜要花钱吗？你们提供免费模型接口吗？**
-A：下载与使用仓库本身免费。模型推理、专利检索、图像服务由你自己的 Host／服务商提供，通常按量计费，费用由你与服务商结算。本仓库不含模型凭据、不提供免费公共推理接口，也没有把生产服务器地址写成默认配置。
+请在独立环境试验。12 份设计源通过了 YAML 语法解析，DSL 版本从 `0.1.2` 到 `0.6.0`。未验证具体 Dify 版本的导入兼容性。保留必要节点，依赖未齐时先记录缺项。见[导入指南](https://github.com/Tina-patentpro/oasis-dify-workflows/blob/main/docs/import-guide.md)。
 
-**Q7｜现在能做什么、不能做什么？**
-A：能——下载并核对字节身份、阅读规则与输入输出合同、按最短路线做无模型检查、在自有隔离环境复现与适配、提交具体反馈。不能——得到可直接递交的申请文件、得到授权率／通过率／节时承诺、把设计源当线上服务、在未验证的 Host／Dify 版本上宣称可用。输出一律需人工专业复核。
-证据分层：上游有限记录保留两次图像调用及有限模式观察，尚未取得全 15 包的真实运行验收；对本公开集合的准确版本，新环境安装／导入验证、专业具名审阅与用户接受未取得，有限观察不证明所有包、Host 或工具模式通过。
+### Q5　这 12 份设计源与线上应用是什么关系？
 
-**Q8｜`YOUR_API_KEY_HERE` 是什么？要不要填？**
-A：`Flow-1-1` 第 330 行的 HTTP 请求头是发布时脱敏的占位值，不是有效凭据。使用该 HTTP 服务前需按服务要求配置自己的有效认证及其他依赖；本轮未验证导入或请求结果。对准确固定源／公开字节对的静态差异复核已完成，状态 `STATIC_ONLY`：945 行中只有第 330 行文本变化，解析对象唯一差异路径为 `/workflow/graph/nodes[3]/data/headers`，节点数、边数与图结构未变。这不代表导入必定成功、接口必定返回某种错误、当前凭据已撤销或服务仍可用；另有流程的 Dify 工具凭据模板引用需自行绑定。请勿把任何真实凭据提交到仓库或 Issue。
+它们来自设计文件。另有历史实例发布记录，文件与线上版本不能按名称或数量相同来对应。[设计目录](https://github.com/Tina-patentpro/oasis-dify-workflows/blob/e1c170acc829ea4ae748ea81daa9b51eaf13e17a/catalog.json)逐项注明选版依据。
 
-**Q9｜我把未公开的技术交底传给第三方模型，安全吗？**
-A：包的存在不构成数据外发授权。把未公开技术交底、客户材料或发明内容传给第三方模型服务前，请自行确认该服务条款与你所在机构的保密要求。团队级部署与数据边界问题请走咨询入口，不要在公开 Issue 贴材料。
+### Q6　哪些步骤会产生费用？
 
-**Q10｜旧文档里的 ¥1／¥3／¥5 是现在的价格吗？**
-A：不是。那是历史商业基线，不是当前报价，也不构成现行承诺。当前咨询与私有部署按具体范围洽谈，本仓库不设固定价格、不设闭源企业版、不承诺服务等级或效果指标。历史文件按已接受的公开范围原样保留。
+看文档、复制模板、下载公开文件均免费。真实模型、检索、图像和第三方工具可能收费，费用和数据处理规则取决于服务商。这里不提供公共推理接口或模型密钥。
 
-**Q11｜怎样提交一个有用的反馈？**
-A：请附资产 ID、集合 ref／包版本、manifest 或 YML SHA-256、Host 或 Dify 版本、非敏感最小输入及步骤、预期与实际、已做检查及脱敏证据；格式见对应仓 `CONTRIBUTING.md`。不要上传真实案件、客户交底或密钥，也不要只写「无法使用」。报错、日志、截图与证据路径同样须脱敏后再提交。
+### Q7　照着示例写完就能直接递交申请吗？
 
-**Q12｜怎样参与贡献？现在有哪些可以认领的任务？**
-A：可贡献问题报告、文档改进、新的独立用例或机械校验、规则／合同建议、导入兼容性观察；两仓 `CONTRIBUTING.md` 写明版本规则。合法新版本可以按新字节重新生成 manifest 并写入新版本身份；不得修改 expected hash 掩盖实际字节漂移，也不能让新 manifest 冒充旧版本原字节，旧版本的 manifest 与 expected hash 保持原样。目前没有经维护者发布的「可认领任务清单」或 `good first issue` 标签，不制造 Issue／标签凑活跃度。
+示例用于练习如何向同事交接。技术事实和未决问题需要相关人员确认，申请文件和保护范围由专业人员复核。参见[这套资料的验证范围](verification-and-limits.md)。
 
-**Q13｜有安全漏洞要私下报告，走哪里？**
-A：请通过本仓库 **Security** 标签页 → **Report a vulnerability** 私密提交（`/security/advisories/new`），详见仓库根 [`SECURITY.md`](../SECURITY.md)；该通道仅维护者可见。请勿在公开 Issue、Discussion 或 PR 贴出密钥、真实凭据、内网地址或可利用细节；本仓库不提供邮箱或其他替代举报入口，也不把商业顾问微信当成漏洞报告渠道。收到后会先确认收到、再评估影响与修复安排，本仓库不承诺具体回复时限。
+### Q8　Flow-1-1 里的认证占位值怎么处理？
 
-**Q14｜怎样交流部署／咨询需求？**
-A：团队收费服务与合作咨询请通过[官网联系页](https://oasisintwrite.com/contact/)说明需求；范围与价格另行确认，本仓库不设固定价格、不设闭源企业版、不承诺服务等级或效果指标，承接安排以双方实际确认为准。沟通前请说明非敏感的组织类型、所需业务环节与部署约束；可先提出本地／内网部署、模型选择、数据外发、权限隔离、日志与删除等要求，由双方进一步评估范围与验收证据。仓库公开或服务器本地部署本身不能证明模型请求不外发。详细技术材料不在公开 Issue 提交，公开 Issue 不收客户交底；漏洞类问题见 Q13，不要贴可利用细节。
+固定版第 330 行只有占位值。使用对应服务前，在获准的环境中配置自己的认证及其他依赖。已做的静态差异核对只涉及请求头，无法说明导入或请求结果。请不要把密钥写入公共文件。详见[依赖说明](https://github.com/Tina-patentpro/oasis-dify-workflows/blob/main/docs/dependencies.md)。
 
-**Q15｜我应该按哪个版本提问？**
-A：请按 `2026.11.07-rc1` 固定 tag 或该 tag 下具体资产版本提问，并附 `catalog.json` 的文件名与 SHA-256（`M05` 集合内为 `0.3.0-rc.4`；`Flow-1-1` 为 V1.0.2、YML SHA-256 `c83d953e…`）。若从 `main` 或本地副本取文件，请在反馈中写明实际 ref／commit；`main` 不自动等于 rc1。两仓的 `NOTICE` 与来源说明请按仓库内对应文件的实际版本引用，不要默认 rc1 压缩包已包含这些文件。
+### Q9　可以上传真实技术交底吗？
 
-## 延伸阅读（两仓现有文件）
+公开区域请只用虚构材料。本地部署也可能调用外部模型。处理真实材料前，须核对使用权限、请求去向、留存和保密要求。不能确定时，先停在手工练习。
 
-- `README.md`、`catalog.json`、`CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`／`NOTICE`
-- Skills：`docs/installation.md`、`docs/usage-and-io.md`、`docs/verification-and-limits.md`、`docs/sources-and-licenses.md`
-- Workflows：`docs/import-guide.md`、`docs/dependencies.md`、`docs/verification-and-limits.md`、`docs/sources-and-licenses.md`、各流程目录下的 `NOTES.md`
+### Q10　旧文档中的价格仍然有效吗？
 
-按所选固定 ref 回读这些文件；本 FAQ 正文不指向尚不存在的页面。技术限制以各仓 `docs/verification-and-limits.md` 为准，输出一律需人工专业复核。
+历史价格不能当作当前报价。在线服务请先看对应页面的计费说明，团队服务按双方确认的范围和价格办理。
+
+### Q11　怎么反馈我卡住的地方？
+
+只读文档时，请用[建议表单](https://github.com/Tina-patentpro/oasis-patent-skills/issues/new?template=feature_request.yml)，描述看了哪一节、想做什么和第一次卡在哪里。若是[技术问题](https://github.com/Tina-patentpro/oasis-patent-skills/issues/new?template=bug_report.yml)，再加具体版本、环境、缺少的依赖、可复现步骤、预期与实际结果。示例、日志和截图都不要出现真实案件、姓名、内部地址或凭据。
+
+### Q12　可以怎样参与改进？
+
+欢迎改进说明、给出独立的虚构示例或报告兼容性问题。先读[贡献说明](../CONTRIBUTING.md)。改动规则或文件后要标明新版本，保留原有校验值与差异记录。
+
+### Q13　安全问题在哪里私密报告？
+
+请按[安全政策](../SECURITY.md)在仓库的 **Security** 页面选择 **Report a vulnerability**。若看不到入口，请先停止提交，不要改用公开 Issue、PR 或商业咨询渠道发送敏感细节。
+
+### Q14　团队希望咨询、培训或评估私有部署，怎么联系？
+
+请通过[官网联系页](https://oasisintwrite.com/contact/)联系顾问。说明团队类型、希望解决的问题和环境限制即可，无需提供客户文件。培训、试点与部署等按需求收费，范围和验收办法另行确认。
+
+### Q15　反馈时应该写哪个版本？
+
+记录你实际看到的标签或提交。示例中的 [M10](https://github.com/Tina-patentpro/oasis-patent-skills/blob/ff5caabbdc3c29a2c703bacb193450d495ee6c4a/skills/patent-technical-confirmation/SKILL.md) 为 `0.3.0-rc.4`。核对包名、包版本和清单摘要。查看新版说明时，请附页面链接或标题，区别主分支与固定版。
+
+---
+
+[安装与配置](installation.md) · [输入输出示例](usage-and-io.md) · [验证说明](verification-and-limits.md) · [来源与许可](sources-and-licenses.md) · [另一套资料](https://github.com/Tina-patentpro/oasis-dify-workflows)

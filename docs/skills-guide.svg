@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="256" viewBox="0 0 1120 256" role="img" aria-labelledby="title desc">
+<title id="title">绿洲慧写 · 专利 Skills</title>
+<desc id="desc">逐项核对研发材料的记录单和铅笔。</desc>
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2=".28">
+  <stop stop-color="#082d35"/><stop offset=".5" stop-color="#0c3940"/><stop offset="1" stop-color="#095256"/>
+ </linearGradient>
+ <linearGradient id="lit" x1="0" y1="0" x2="1" y2=".85">
+  <stop stop-color="#effff6"/><stop offset="1" stop-color="#8defcf"/>
+ </linearGradient>
+ <linearGradient id="rim"><stop stop-color="#0b4e54"/><stop offset="1" stop-color="#19776f"/></linearGradient>
+ <linearGradient id="mask"><stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+  <path d="M0 32V0H32" fill="none" stroke="#bfffea" stroke-opacity=".15"/>
+  <circle cx="0" cy="0" r="1.2" fill="#adffe4" fill-opacity=".42"/>
+ </pattern>
+ <mask id="fade"><rect width="630" height="256" x="490" fill="url(#mask)"/></mask>
+ <clipPath id="edge"><rect width="1120" height="256" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#edge)" stroke-linecap="round" stroke-linejoin="round">
+ <rect width="1120" height="256" fill="url(#base)"/>
+ <rect x="490" width="630" height="256" fill="url(#grid)" mask="url(#fade)"/>
+ <path d="M612 40h18m-9-9v18m-9 167h18m-9-9v18m432-185h18m-9-9v18m-9 167h18m-9-9v18" fill="none" stroke="#9fefd9" stroke-width="1.7" opacity=".65"/>
+ <g transform="translate(59,46)">
+  <path d="M0 22l23 12 23-12v8L23 42 0 30z" fill="#64ebc7"/>
+  <path d="M0 15L23 3l23 12-23 12Z" fill="#ebfff6"/>
+  <path d="M15 15l8-4.5 8 4.5-8 4.5Z" fill="#087366"/>
+  <circle cx="41" cy="3" r="4.5" fill="#ffc46c"/>
+ </g>
+ <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',Arial,sans-serif">
+  <text x="120" y="79" fill="#ecfff7" font-size="33" font-weight="600" letter-spacing="2">绿洲慧写</text>
+  <text x="278" y="78" fill="#9ae4d0" font-family="Arial, sans-serif" font-size="30" font-weight="500" letter-spacing=".6">OasisIntWrite</text>
+  <text x="56" y="187" font-size="76" font-weight="700" letter-spacing="1" fill="#f6fff9">专利 Skills</text>
+ </g>
+ <path d="M687 91L1007 22M728 238l327-76M759 9l-63 228M982 14l-65 229" fill="none" stroke="#88d9c5" stroke-width="1" opacity=".4"/><g transform="translate(782,126) rotate(-14)" >
+<rect x="-88" y="-95" width="176" height="190" rx="10" fill="#0b474e" stroke="#63b29d" stroke-width="2.2"/><path d="M-69-73v140m9-150v140" fill="none" stroke="#63b29d" stroke-width="1.2" />
+</g><g transform="translate(811,127) rotate(-6)" >
+<rect x="-88" y="-95" width="176" height="190" rx="10" fill="#105c5e" stroke="#74efd0" stroke-width="2.2"/><path d="M-69-73v140m9-150v140" fill="none" stroke="#74efd0" stroke-width="1.2" />
+</g><g transform="translate(845,128) rotate(5)" >
+<rect x="-88" y="-95" width="176" height="190" rx="10" fill="url(#lit)" stroke="#f7fffa" stroke-width="2.2"/><path d="M-59-66H5m-64 12H-27" fill="none" stroke="#1b5b58" stroke-width="5" /><path d="M-59-34H58" fill="none" stroke="#69b4a3" stroke-width="1.5" /><rect x="-59" y="-18" width="17" height="17" rx="3" fill="none" stroke="#0f665e" stroke-width="2.3"/><path d="M-28 -13h82M-28 -4h52" fill="none" stroke="#248578" stroke-width="3.5" /><path d="M-55 -11l5 5 12-16" fill="none" stroke="#084c48" stroke-width="3.6" /><rect x="-59" y="16" width="17" height="17" rx="3" fill="none" stroke="#0f665e" stroke-width="2.3"/><path d="M-28 21h66M-28 30h39" fill="none" stroke="#248578" stroke-width="3.5" /><path d="M-55 23l5 5 12-16" fill="none" stroke="#084c48" stroke-width="3.6" /><rect x="-59" y="50" width="17" height="17" rx="3" fill="none" stroke="#0f665e" stroke-width="2.3"/><path d="M-28 55h56M-28 64h44" fill="none" stroke="#248578" stroke-width="3.5" /><path d="M41-77h17v16m-17-16 17 16" fill="none" stroke="#197e6f" stroke-width="2.3" />
+</g><g transform="translate(958 131) rotate(35)" >
+<rect x="-13" y="-83" width="26" height="142" rx="4" fill="#ffbc56" stroke="#ffe2a7" stroke-width="2.5"/><path d="M-13 59L0 89 13 59Z" fill="#ffe7bf" stroke="#f7fffa" stroke-width="2" /><path d="M-5 77L0 89 5 77Z" fill="#0b2e33" stroke="#0b2e33" stroke-width="1" /><path d="M-13-65h26v12h-26Z" fill="#e5fff6" stroke="#0b2e33" stroke-width="1.5" /><path d="M-4-48V53" fill="none" stroke="#ffe7bc" stroke-width="5" /><path d="M8-48V53" fill="none" stroke="#bd7835" stroke-width="2.7" />
+</g><path d="M740 52l-44-18h-33m231 176l26 17h71" fill="none" stroke="#ffbe65" stroke-width="2" /><circle cx="740" cy="52" r="4" fill="#ffbe65" stroke="none" stroke-width="0"/><circle cx="894" cy="210" r="4" fill="#ffbe65" stroke="none" stroke-width="0"/>
+</g>
+</svg>
