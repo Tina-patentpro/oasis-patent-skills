@@ -77,15 +77,16 @@ body:
     id: reproduce-layer
     attributes:
       label: "复现层级"
-      description: "问题停在哪一层。不确定就选「未确定」，不要笼统写「跑不通」。"
+      default: 0
+      description: "如果只知道出现了什么问题，可保留「未确定」，在复现步骤中描述看到的现象。"
       options:
+        - 未确定
         - 发现（Skill／流程是否被识别）
         - 资源读取（文件、依赖、示例是否读到）
         - 执行（步骤／节点实际运行）
         - 保存或输出（产物落盘、格式）
         - 工具调用（外部服务、插件、凭据模板）
         - 仅静态解析（没有真正运行）
-        - 未确定
     validations:
       required: true
 

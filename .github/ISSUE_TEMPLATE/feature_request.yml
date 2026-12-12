@@ -14,7 +14,7 @@ body:
     id: need
     attributes:
       label: "你希望改进哪一步？"
-      description: "只需写下阅读时遇到的困难或想增加的内容。"
+      description: "请用一句话概括最希望改进的步骤。"
       placeholder: "例：交接单里，原稿和样机的版本应该分别填在哪里？"
     validations:
       required: true
@@ -32,9 +32,21 @@ body:
       required: true
 
   - type: textarea
+    id: handoff
+    attributes:
+      label: "另一位同事能接手吗？换个例子还能再用吗？（可选）"
+      description: "只写是否试过、哪里还需要帮助。请勿贴原稿、交接单、截图或个人信息。"
+      placeholder: |
+        同事接手（能 / 不能 / 未试）：
+        换题再用（能 / 不能 / 未试）：
+        仍有困难的步骤（可留空）：
+    validations:
+      required: false
+
+  - type: textarea
     id: workaround
     attributes:
-      label: "当前替代做法与不足"
+      label: "当前替代做法与不足（可选）"
       description: "你现在怎样处理？还有什么困难？"
     validations:
       required: false
@@ -51,7 +63,7 @@ body:
   - type: textarea
     id: acceptance
     attributes:
-      label: "你如何判断这件事做成了"
+      label: "你如何判断这件事做成了（可选）"
       description: "可检查的验收方式，例如某个字段出现、某类缺件被列出、文档写清某个限制。"
     validations:
       required: false
